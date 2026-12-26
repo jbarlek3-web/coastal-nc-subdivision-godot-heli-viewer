@@ -1,4 +1,4 @@
-<p align="center"><img src="logo.svg" alt="Helicopter Parcel Viewer" width="420"></p>
+<p align="center"><img src="logo.svg" alt="Helicopter Parcel Viewer Skill" width="420"></p>
 
 # Coastal NC Abandoned Subdivision: Helicopter Parcel Viewer
 
