@@ -15,6 +15,13 @@ Compatibility, single-threaded web export) for any parcel. Helicopter orbit,
 **Fly-in and Land** to an amber H helipad, walk mode, **Take Off**, Site Data
 and Layers panels, sound toggle.
 
+
+## NC resource URL master (reference)
+
+For North Carolina work, consult `~/workspace/reference/nc-resource-urls/nc-resource-urls-master.csv` (README beside it) before searching the web for NC county/municipal links. Columns: `state,jurisdiction,level,category,title,url,status,notes,date_checked`; 15 categories. Most relevant here: parcel_lookup, open_data_gis, floodplain_environmental, utilities, zoning. Prefer `status=current` rows; treat `blocked`/`not_online` per the notes; an empty slot means not verified, not absent. `level` marks the route (municipality/county/state/regional) — never present a county/state route as town-direct. Cite the exact URL used. This CSV is a local reference: if it is absent (e.g. a packaged copy elsewhere), fall back to official-source search and say so.
+
+**Blocked-link fallback (context.dev):** Prefer direct fetch of `status=current` URLs first. When a CSV URL is `status=blocked` (403/bot challenge/rate-limit) or a current URL fetch fails with 403/429, and context.dev is connected in the running environment, use its MCP scrape as a scarce fallback (tested Dec 26, 2026: usable content from Municode, town/county sites, and ordinance PDFs past 403/rate-limit blocks): `python3 ~/workspace/custom-connectors/custom.context-dev-mcp/bin/client.py call-tool --name scrape --arguments-file <json>` with `{"urls":[...up to 5...],"formats":["markdown"],"max_chars":60000}`; read `structuredContent.pages[].markdown` and `errors[]` (connector doc: `~/workspace/custom-connectors/custom.context-dev-mcp/CONNECTOR.md`). Judge content, not transport success: disclaimer, login, security-check, or viewer-shell markdown means still blocked — record it as such and use an alternate official route. Do not use it for rows with no URL/dead links, login-required portals, JS GIS viewers (WebGIS/ArcGIS-style shells), or to defeat logins/access controls; those stay blocked/alternate-route per the CSV notes. Credit discipline: batch up to 5 URLs per call at 1-2 credits per page, and confirm with the user before any bulk or recurring scraping. Cite the exact source URL scraped. If context.dev is not connected here (e.g. a packaged/buyer install), skip this fallback and use alternate official-source search instead — never assume an account or credits exist.
+
 ## Workflow
 1. **Resolve the parcel.** NC: statewide NC1Map Parcels ArcGIS by APN or
    point-in-polygon GPS. Address first goes through the free Census geocoder.
@@ -32,7 +39,14 @@ and Layers panels, sound toggle.
    Copies `template/` (proven scenes/scripts) and drops in the scene data.
 4. **Export for web** (Godot 4.x editor + matching export templates):
    `GODOT=/path/to/godot scripts/export_web.sh my-parcel/project`
-5. **Property PDF:** `python3 scripts/property_report.py --scene scene_out
+5. **PWA (automatic on export):** `export_web.sh` runs
+   `scripts/make_pwa.py`, injecting `template/pwa/` — manifest (fullscreen,
+   landscape), icons, install prompt, offline badge, and a service worker
+   that precaches the engine wasm (~31 MB) + scene pck cache-first, so the
+   flyover installs and flies offline after the first online load. State the
+   storage size honestly (~35-45 MB). iOS installs via Share > Add to Home
+   Screen. Bump `VERSION` in `sw.js` to ship an update.
+6. **Property PDF:** `python3 scripts/property_report.py --scene scene_out
    [--comps comps.json]` writes `property-report.pdf` beside the flyover:
    parcel summary, access/frontage flag, flood/wetlands, terrain, comp
    addresses with source URLs when comps are supplied, unknowns, clickable
@@ -42,7 +56,7 @@ and Layers panels, sound toggle.
    NC onsite-wastewater authority for septic, (3) nearby septic servicing
    companies — name, phone, website URL each, verified on official/provider
    pages; Unknown with search trail if not found, never invented.
-6. **Serve + verify:** `cd web-export && python3 -m http.server 8000`, open
+7. **Serve + verify:** `cd web-export && python3 -m http.server 8000`, open
    localhost, screenshot helicopter / fly-in / walk views, check the parcel
    ring sits on the right ground and the summary panel matches the parcel.
    `file://` will not load wasm/pck. No COOP/COEP headers needed.

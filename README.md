@@ -20,4 +20,7 @@ The reusable skill lives in [`skill/`](skill/) — it reproduces this flyover fo
 
 - Start with [`skill/SKILL.md`](skill/SKILL.md) for the workflow.
 - NC parcels only. Public GIS visualization, not a survey.
-- Live demo: https://jbarlek3-web.github.io/coastal-nc-subdivision-godot-heli-viewer/johnston-161400-07-4875/
+- Live demos (both installable PWAs — fly offline after first load):
+  - Coastal NC flyover: https://jbarlek3-web.github.io/helicopter-parcel-viewer-skill/
+  - Johnston County flyover: https://jbarlek3-web.github.io/helicopter-parcel-viewer-skill/johnston-161400-07-4875/
+  - Landing page: https://jbarlek3-web.github.io/helicopter-parcel-viewer-skill/landing/
