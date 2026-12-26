@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.svg" alt="Helicopter Parcel Viewer" width="420"></p>
+
 # Coastal NC Abandoned Subdivision: Helicopter Parcel Viewer
 
 Interactive 3D review of a representative unbuilt lot in an unincorporated Brunswick County, NC subdivision. The exact location is withheld for privacy.
