@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helicopter Parcel Viewer Skill — Fly any North Carolina parcel</title>
+<meta name="description" content="Give it an NC address, parcel/APN number, or GPS coordinates. Get a 3D helicopter flyover you can land and walk, plus a sourced property PDF report with utility and septic contacts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,800;1,6..72,400;1,6..72,600&family=IBM+Plex+Mono:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3efe1;--paper2:#faf7ec;--ink:#1d2a3a;--red:#b3402a;--blue:#5b7a99;--line:#c9c0a4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.55}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(91,122,153,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(91,122,153,.07) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative}
+.mast{border-bottom:3px double var(--ink);padding:18px 0 10px;text-align:center}
+.mast-top{display:flex;justify-content:space-between;gap:12px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);border-bottom:1px solid var(--line);padding-bottom:10px}
+.mast img{width:150px;height:auto;margin:14px auto 2px;display:block}
+.name{font-size:clamp(38px,7vw,72px);font-weight:800;line-height:1.02}
+.tag{font-style:italic;color:#44586c;font-size:clamp(17px,2.6vw,22px);margin:6px 0 14px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0;font-size:17px}
+nav a{color:var(--ink);text-decoration:none}nav i{color:var(--red);font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:13px;margin-right:6px}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:56px 0 44px;align-items:center}
+.folio{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(40px,6vw,66px);line-height:1.04;margin:14px 0 18px;font-weight:800}h1 em{font-weight:600}
+.lede{font-size:21px;color:#2c3e52}.lede:first-letter{font-size:52px;font-weight:800;float:left;line-height:.85;padding:4px 8px 0 0;color:var(--red)}
+.actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:28px 0 10px}
+.cta{display:inline-block;background:var(--ink);color:var(--paper2);padding:15px 26px;text-decoration:none;font-weight:600;font-size:19px;box-shadow:5px 5px 0 var(--red);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--red)}
+.textlink{color:var(--ink);text-underline-offset:4px}
+.sig{font-family:Caveat,cursive;font-size:26px;color:#33506e;transform:rotate(-2deg)}
+.plat{background:var(--paper2);border:1.5px solid var(--ink);padding:14px;position:relative;box-shadow:8px 8px 0 rgba(29,42,58,.12)}
+.stamp{position:absolute;top:22px;right:18px;border:2.5px solid var(--red);color:var(--red);font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-align:center;padding:6px 10px;transform:rotate(6deg);background:rgba(250,247,236,.85);z-index:2}
+.plat svg{width:100%;height:auto;display:block}
+.boundary{stroke-dasharray:1200;stroke-dashoffset:1200}
+.inview .boundary{animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--blue);border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+section{padding:44px 0}h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 8px;line-height:1.1}h2 em{font-weight:600}
+.rule{border-top:3px double var(--ink);padding-top:26px}.record{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:90px 1fr 1.4fr;gap:22px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.no{font-family:"IBM Plex Mono",monospace;color:var(--red);font-size:14px;letter-spacing:.1em}
+.row h3{margin:0;font-size:27px}.row p{margin:0;color:#2c3e52}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.step{border:1.5px solid var(--ink);background:var(--paper2);padding:24px}
+.step b{font-family:"IBM Plex Mono",monospace;color:var(--red);font-size:13px;letter-spacing:.14em}
+.step h3{font-size:25px;margin:8px 0}.step p{margin:0;color:#2c3e52;font-size:18px}
+.controls{width:100%;border-collapse:collapse;margin-top:22px;background:var(--paper2)}
+.controls th,.controls td{border:1px solid var(--line);padding:13px 16px;text-align:left;font-size:18px}
+.controls th{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+kbd{font-family:"IBM Plex Mono",monospace;background:var(--ink);color:var(--paper2);padding:2px 9px;font-size:15px}
+.deed{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:6px;background:var(--paper2);text-align:center;padding:48px 26px;margin:20px 0 56px}
+.deed p{max-width:640px;margin:0 auto 26px;color:#2c3e52}
+footer{border-top:3px double var(--ink);padding:24px 0 40px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--blue);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.inview{opacity:1;transform:none}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:30px;padding-top:36px}.row{grid-template-columns:1fr;gap:6px}.steps{grid-template-columns:1fr}.mast-top{font-size:9px}.mast img{width:118px}body{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}.boundary{stroke-dashoffset:0}}
+</style></head><body>
+<div class="wrap">
+<header class="mast">
+<div class="mast-top"><span>Vol. I — North Carolina</span><span>Parcels · Plats · Flyovers</span><span>Johnston County demo</span></div>
+<img src="../logo.svg" alt="Helicopter Parcel Viewer Skill logo">
+<div class="name">Helicopter Parcel Viewer</div>
+<div class="tag">Land development &amp; real estate, surveyed from the air</div>
+<nav><a href="#flight"><i>I.</i>The Flight</a><a href="#record"><i>II.</i>The Record</a><a href="#report"><i>III.</i>The Report</a><a href="https://jbarlek3-web.github.io/helicopter-parcel-viewer-skill/johnston-161400-07-4875/">Fly the demo parcel</a></nav>
+</header>
+<div class="hero"><div>
+<div class="folio">From the plat book · Johnston County, N.C.</div>
+<h1>Every parcel has a story. <em>Fly over it, then read it.</em></h1>
+<p class="lede">Hand the skill a parcel number, an address, or a dropped pin anywhere in North Carolina, and it returns two things: a 3D scene you can fly and walk, and a property report written like a record — every fact sourced, every unknown stated plainly.</p>
+<p>The demo tract is real: 23.84 acres near McGee Crossroads, 935 feet of mapped road frontage, 183 neighboring parcels drawn around it.</p>
+<div class="actions"><a class="cta" href="https://jbarlek3-web.github.io/helicopter-parcel-viewer-skill/johnston-161400-07-4875/">Fly the demo parcel</a>
+<a class="textlink" href="https://github.com/jbarlek3-web/helicopter-parcel-viewer-skill">or read the skill on GitHub →</a></div>
+<div class="sig">— checked from the air, and on foot</div>
+</div>
+<figure class="plat reveal" style="margin:0"><div class="stamp">JOHNSTON CO.<br>161400-07-4875</div>
+<svg viewBox="0 0 640 500" role="img" aria-label="Plat-style drawing of the Johnston County demo parcel">
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32,0 L0,0 0,32" fill="none" stroke="rgba(91,122,153,.18)"/></pattern>
+<pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(51,80,110,.4)" stroke-width="1.4"/></pattern></defs>
+<rect width="640" height="500" fill="url(#g)"/>
+<g stroke="#8fa5ba" fill="none" stroke-dasharray="5 4"><path d="M30,50 L210,36 L226,180 L44,206 Z"/><path d="M452,30 L612,52 L596,196 L502,182 Z"/><path d="M36,300 L118,316 L104,452 L28,440 Z"/></g>
+<ellipse cx="168" cy="348" rx="66" ry="36" fill="url(#h)" stroke="#33506e" stroke-width="1.6"/>
+<text x="168" y="352" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="2" fill="#33506e">POND</text>
+<path d="M-6,470 C190,438 360,462 500,428 C560,414 610,420 646,408" fill="none" stroke="#1d2a3a" stroke-width="2"/>
+<path d="M-6,486 C190,454 360,478 500,444 C560,430 610,436 646,424" fill="none" stroke="#1d2a3a" stroke-width="2"/>
+<text x="330" y="494" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="3" fill="#1d2a3a">HWY 42</text>
+<polygon class="boundary" points="196,86 442,54 522,206 470,398 222,424 128,262" fill="rgba(74,124,89,.10)" stroke="#1d2a3a" stroke-width="2.6" stroke-linejoin="round"/>
+<g fill="#faf7ec" stroke="#b3402a" stroke-width="2"><circle cx="196" cy="86" r="5"/><circle cx="442" cy="54" r="5"/><circle cx="522" cy="206" r="5"/><circle cx="470" cy="398" r="5"/><circle cx="222" cy="424" r="5"/><circle cx="128" cy="262" r="5"/></g>
+<text x="330" y="450" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12.5" fill="#b3402a" font-weight="600">935 FT MAPPED ROAD FRONTAGE</text>
+<text x="322" y="238" text-anchor="middle" font-style="italic" font-size="27" fill="#1d2a3a">23.84 acres</text>
+<text x="322" y="264" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="2.5" fill="#5b7a99">SINGLE FAMILY RESIDENTIAL</text>
+<g transform="translate(586,96)"><circle r="27" fill="none" stroke="#1d2a3a" stroke-width="1.4"/><path d="M0,-24 L7,8 L0,2 L-7,8 Z" fill="#b3402a"/><text y="-34" text-anchor="middle" font-size="17" font-weight="600" fill="#1d2a3a">N</text></g>
+<text x="84" y="300" font-family="Caveat,cursive" font-size="24" fill="#33506e" transform="rotate(-4 84 300)">pond on the west line</text>
+<text x="392" y="356" font-family="Caveat,cursive" font-size="24" fill="#33506e" transform="rotate(3 392 356)">frontage checks out</text>
+</svg>
+<figcaption><span>Fig. 1 — Demo tract, as drawn by the skill</span><span>Public GIS visualization — not a survey</span></figcaption>
+</figure></div>
+<section id="flight" class="rule reveal"><div class="folio">I. The Flight</div>
+<h2>Three ways in. <em>One tract of land, in 3D.</em></h2>
+<div class="steps">
+<div class="step"><b>STEP 1 — NAME IT</b><h3>Address, APN, or GPS</h3><p>Any North Carolina parcel, identified the way you already have it written down. Out-of-state input is refused plainly — this record covers N.C. only.</p></div>
+<div class="step"><b>STEP 2 — FLY IT</b><h3>Orbit, then descend</h3><p>Real elevation terrain and aerial photography, boundary and neighbors drawn in, flood and wetland layers on toggle. The helicopter’s nose turns into your direction of travel.</p></div>
+<div class="step"><b>STEP 3 — WALK IT</b><h3>Land and look around</h3><p>Set down on the tract and walk it at ground level. Take off again when you’ve seen enough. Shift to hurry.</p></div>
+</div>
+<table class="controls"><tr><th>Control</th><th>In the air</th><th>On the ground</th></tr>
+<tr><td><kbd>D-pad</kbd> / <kbd>W A S D</kbd></td><td>Fly — nose yaws into your heading, banking through turns</td><td>Walk the parcel</td></tr>
+<tr><td><kbd>Shift</kbd></td><td>—</td><td>Walk faster</td></tr>
+<tr><td>Fly-in &amp; Land · Take Off</td><td colspan="2">Move between the helicopter and the ground without leaving the scene</td></tr></table>
+</section>
+<section id="record" class="rule reveal"><div class="folio">II. The Record</div>
+<h2>Table of record — <em>what a run produces</em></h2>
+<div class="record">
+<div class="row"><span class="no">No. 1</span><h3>The flight, <em>in 3D</em></h3><p>Terrain, aerial imagery, parcel boundary, neighboring parcels, roads and buildings — a scene built from public GIS, labeled as exactly that. Never called a survey.</p></div>
+<div class="row"><span class="no">No. 2</span><h3>The layers, <em>on the record</em></h3><p>FEMA flood, wetlands, and mapped road frontage, each toggleable in flight. A parcel with no frontage is flagged as possibly landlocked — before you spend a dollar on it.</p></div>
+<div class="row"><span class="no">No. 3</span><h3>The identifiers, <em>stripped</em></h3><p>Owner names and mailing addresses never enter the scene or the report. The land is the subject; the owner is not.</p></div>
+<div class="row"><span class="no">No. 4</span><h3>The limits, <em>stated</em></h3><p>What could not be verified is written as Unknown, with the sources checked — never dressed up as fact, never quietly filled in.</p></div>
+</div></section>
+<section id="report" class="rule reveal"><div class="folio">III. The Report</div>
+<h2>A property PDF, <em>sourced like a record</em></h2>
+<p style="max-width:760px;color:#2c3e52">Every flight ships with a written report: parcel summary, access and frontage, flood and wetlands, terrain, and comparable sales with addresses and source links. Then the page you’ll actually use — the phone numbers.</p>
+<div class="record">
+<div class="row"><span class="no">Art. 1</span><h3>Utility providers</h3><p>Water, sewer, and electric serving the parcel’s area, with phone and source link. Availability at the parcel is labeled verified or unverified — never assumed.</p></div>
+<div class="row"><span class="no">Art. 2</span><h3>The septic authority</h3><p>The governing county environmental health department for septic tanks, named with its contact — the office that decides what can be permitted.</p></div>
+<div class="row"><span class="no">Art. 3</span><h3>Septic servicers</h3><p>Nearby septic tank servicing companies, so the first call after the flight is already written down.</p></div>
+</div></section>
+<div class="deed reveal"><div class="folio">Entered this day</div>
+<h2>Begin with a parcel number. <em>We’ll bring the helicopter.</em></h2>
+<p>APN, street address, or GPS coordinates — anywhere in North Carolina. Start with the Johnston County demo to see exactly what a run looks like, then read the skill itself.</p>
+<div class="actions" style="justify-content:center"><a class="cta" href="https://jbarlek3-web.github.io/helicopter-parcel-viewer-skill/johnston-161400-07-4875/">Fly the demo parcel</a>
+<a class="textlink" href="https://github.com/jbarlek3-web/helicopter-parcel-viewer-skill">Helicopter Parcel Viewer Skill on GitHub →</a></div></div>
+<footer><span>HELICOPTER PARCEL VIEWER SKILL · NORTH CAROLINA ONLY</span><span>PUBLIC GIS VISUALIZATION — NOT A SURVEY</span><a href="https://github.com/jbarlek3-web/helicopter-parcel-viewer-skill">GITHUB</a></footer>
+</div>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('inview');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script></body></html>
