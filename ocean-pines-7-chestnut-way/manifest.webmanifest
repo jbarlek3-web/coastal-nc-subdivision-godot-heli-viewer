@@ -1,0 +1,47 @@
+{
+ "name": "Ocean Pines Heli",
+ "short_name": "Ocean Pines",
+ "description": "Fly Ocean Pines, MD in 3D \u2014 land at 7 Chestnut Way, walk, take off. Works offline after first load.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#0b1220",
+ "theme_color": "#0b1220",
+ "lang": "en",
+ "categories": [
+  "navigation",
+  "utilities"
+ ],
+ "icons": [
+  {
+   "src": "../icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../icons/icon-512.svg",
+   "sizes": "512x512",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
