@@ -1,5 +1,6 @@
 // Touch flight controls for iPhone/iPad: visible lower-left D-pad.
-// Land/Take Off is the in-scene bottom button; no duplicate overlay CTA.
+// Land/Take Off is the in-scene bottom Fly-in/Take Off bar; no overlay CTA.
+// Single D-pad: in-scene WASD pad removed from scene packs (Dec 27, 2026).
 // Dispatches WASD key events the Godot build already understands, so older
 // exports (keyboard-only heli movement) become flyable on touch screens.
 (function(){
@@ -22,7 +23,7 @@
   }
   var css='position:fixed;z-index:98;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;';
   var pad=document.createElement('div');pad.id='touch-dpad';pad.setAttribute('aria-label','Flight D-pad');
-  pad.style.cssText=css+'left:12px;bottom:104px;display:grid;grid-template-columns:56px 56px 56px;grid-template-rows:56px 56px;gap:6px;';
+  pad.style.cssText=css+'left:12px;bottom:88px;display:grid;grid-template-columns:56px 56px 56px;grid-template-rows:56px 56px;gap:6px;';
   function btn(label,k,col,row){
     var b=document.createElement('button');b.textContent=label;b.dataset.key=k;
     b.style.cssText='grid-column:'+col+';grid-row:'+row+';width:56px;height:56px;border-radius:14px;border:1px solid rgba(249,115,22,.8);background:rgba(11,18,32,.72);color:#fff;font:700 20px system-ui;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;';
@@ -41,7 +42,7 @@
   pad.appendChild(btn('\u25C0','a',1,2));
   pad.appendChild(btn('\u25BC','s',2,2));
   pad.appendChild(btn('\u25B6','d',3,2));
-  function place(){var land=window.innerWidth>window.innerHeight;pad.style.bottom='calc(env(safe-area-inset-bottom, 0px) + '+(land?76:104)+'px)';}
+  function place(){var land=window.innerWidth>window.innerHeight;pad.style.bottom='calc(env(safe-area-inset-bottom, 0px) + '+(land?84:88)+'px)';}
   place();addEventListener('resize',place);addEventListener('orientationchange',place);
   document.body.appendChild(pad);
   // Always visible on touch devices (both flyovers), lower-left.

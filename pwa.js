@@ -21,7 +21,7 @@
         var nw=reg.installing; if(!nw)return;
         nw.addEventListener('statechange',function(){
           if(nw.state==='installed'&&navigator.serviceWorker.controller){
-            btn.textContent='Update ready — tap to reload';btn.style.display='block';
+            nw.postMessage('SKIP_WAITING');
             btn.onclick=function(){nw.postMessage('SKIP_WAITING')};
           }});
       });
