@@ -44,11 +44,7 @@
   function place(){var land=window.innerWidth>window.innerHeight;pad.style.bottom='calc(env(safe-area-inset-bottom, 0px) + '+(land?76:104)+'px)';}
   place();addEventListener('resize',place);addEventListener('orientationchange',place);
   document.body.appendChild(pad);
-  // Template builds publish window.__viewer and have an in-canvas D-pad
-  // (with nose-into-travel yaw); remove this overlay there to avoid a
-  // duplicate pad. Older exports without __viewer keep the overlay.
-  var tries=0;var iv=setInterval(function(){tries++;
-    if(window.__viewer){pad.remove();clearInterval(iv);}
-    else if(tries>240)clearInterval(iv);},500);
+  // Always visible on touch devices (both flyovers), lower-left.
+  // No self-removal: this overlay D-pad is the guaranteed touch control.
   document.addEventListener('gesturestart',function(e){e.preventDefault()});
 })();
