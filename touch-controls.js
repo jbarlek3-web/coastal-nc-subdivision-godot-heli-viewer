@@ -1,4 +1,5 @@
-// Touch flight controls for iPhone/iPad: visible D-pad + Land/Take Off.
+// Touch flight controls for iPhone/iPad: visible lower-left D-pad.
+// Land/Take Off is the in-scene bottom button; no duplicate overlay CTA.
 // Dispatches WASD key events the Godot build already understands, so older
 // exports (keyboard-only heli movement) become flyable on touch screens.
 (function(){
@@ -8,7 +9,9 @@
   var ARROWS={w:{key:'ArrowUp',code:'ArrowUp',keyCode:38},a:{key:'ArrowLeft',code:'ArrowLeft',keyCode:37},
               s:{key:'ArrowDown',code:'ArrowDown',keyCode:40},d:{key:'ArrowRight',code:'ArrowRight',keyCode:39}};
   function send(type,k){
-    sendOne(type,KEYS[k]);sendOne(type,ARROWS[k]);
+    // WASD only: arrow keys orbit/turn in older builds, which made the
+    // helicopter travel sideways relative to its nose.
+    sendOne(type,KEYS[k]);
   }
   function sendOne(type,o){
     var ev=new KeyboardEvent(type,{key:o.key,code:o.code,keyCode:o.keyCode,which:o.keyCode,bubbles:true,cancelable:true});
@@ -19,7 +22,7 @@
   }
   var css='position:fixed;z-index:98;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;';
   var pad=document.createElement('div');pad.id='touch-dpad';pad.setAttribute('aria-label','Flight D-pad');
-  pad.style.cssText=css+'left:14px;bottom:300px;display:grid;grid-template-columns:56px 56px 56px;grid-template-rows:56px 56px;gap:6px;';
+  pad.style.cssText=css+'left:12px;bottom:104px;display:grid;grid-template-columns:56px 56px 56px;grid-template-rows:56px 56px;gap:6px;';
   function btn(label,k,col,row){
     var b=document.createElement('button');b.textContent=label;b.dataset.key=k;
     b.style.cssText='grid-column:'+col+';grid-row:'+row+';width:56px;height:56px;border-radius:14px;border:1px solid rgba(249,115,22,.8);background:rgba(11,18,32,.72);color:#fff;font:700 20px system-ui;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;';
@@ -38,24 +41,14 @@
   pad.appendChild(btn('\u25C0','a',1,2));
   pad.appendChild(btn('\u25BC','s',2,2));
   pad.appendChild(btn('\u25B6','d',3,2));
-  function place(){pad.style.bottom=(window.innerHeight<500?'208px':'300px');}
+  function place(){var land=window.innerWidth>window.innerHeight;pad.style.bottom='calc(env(safe-area-inset-bottom, 0px) + '+(land?76:104)+'px)';}
   place();addEventListener('resize',place);addEventListener('orientationchange',place);
   document.body.appendChild(pad);
-  var cta=document.createElement('button');cta.id='touch-land';cta.textContent='Land / Take Off';
-  cta.style.cssText=css+'right:14px;bottom:172px;border:0;border-radius:999px;padding:16px 20px;background:#f97316;color:#0b1220;font:700 16px system-ui;box-shadow:0 4px 18px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;';
-  cta.addEventListener('touchend',function(e){
-    e.preventDefault();
-    var c=document.getElementById('canvas');if(!c)return;
-    var r=c.getBoundingClientRect(),x=r.left+r.width/2,y=r.bottom-46;
-    ['touchstart','touchend'].forEach(function(t){
-      var touch=new Touch({identifier:99,target:c,clientX:x,clientY:y,pageX:x,pageY:y});
-      c.dispatchEvent(new TouchEvent(t,{touches:t==='touchstart'?[touch]:[],changedTouches:[touch],bubbles:true,cancelable:true}));
-    });
-    ['mousedown','mouseup','click'].forEach(function(t){
-      c.dispatchEvent(new MouseEvent(t,{clientX:x,clientY:y,button:0,bubbles:true,cancelable:true}));
-    });
-  },{passive:false});
-  cta.addEventListener('contextmenu',function(e){e.preventDefault()});
-  document.body.appendChild(cta);
+  // Template builds publish window.__viewer and have an in-canvas D-pad
+  // (with nose-into-travel yaw); remove this overlay there to avoid a
+  // duplicate pad. Older exports without __viewer keep the overlay.
+  var tries=0;var iv=setInterval(function(){tries++;
+    if(window.__viewer){pad.remove();clearInterval(iv);}
+    else if(tries>240)clearInterval(iv);},500);
   document.addEventListener('gesturestart',function(e){e.preventDefault()});
 })();
