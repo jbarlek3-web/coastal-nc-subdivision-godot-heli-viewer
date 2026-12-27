@@ -20,10 +20,12 @@ def make_pwa(export_dir):
           '<meta name="apple-mobile-web-app-capable" content="yes">'
           '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
           '<meta name="apple-mobile-web-app-title" content="Parcel Viewer">'
+          '<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">'
           f'<link rel="apple-touch-icon" href="data:image/png;base64,{base64.b64encode(apple).decode()}">'
-          '<link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">')
+          '<link rel="icon" sizes="192x192" href="icons/icon-192.png" type="image/png">'
+          '<link rel="icon" href="icons/icon-512.svg" type="image/svg+xml">')
         html=html.replace('</head>',head+'</head>',1)
-        html=html.replace('</body>','<script src="pwa.js" data-sw="sw.js"></script></body>',1)
+        html=html.replace('</body>','<script src="touch-controls.js"></script><script src="pwa.js" data-sw="sw.js"></script></body>',1)
         (export/'index.html').write_text(html)
     return export
 if __name__=='__main__':
