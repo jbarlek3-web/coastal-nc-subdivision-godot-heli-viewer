@@ -108,20 +108,22 @@ body {
 		</div>
 
 		<script>
-// Split-pack loader: index.pck ships as base64 parts (push size limits);
-// reassemble transparently for the Godot engine fetch.
+// Split-pack loader: index.pck ships gzipped as base64 parts (push size
+// limits); reassemble + decompress transparently for the Godot fetch.
 (function(){const orig=window.fetch.bind(window);let packPromise=null;
 window.fetch=function(input,init){const url=typeof input==='string'?input:(input&&input.url)||'';
 if(url.split('?')[0].endsWith('index.pck')){if(!packPromise){packPromise=(async()=>{
-const texts=await Promise.all([0,1,2].map(i=>orig('index.pck.b64.'+i).then(r=>r.text())));
-const bin=atob(texts.join(''));const bytes=new Uint8Array(bin.length);
-for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes;})();}
+const texts=await Promise.all([...Array(8).keys()].map(i=>orig('index.pck.gz.b64.'+i).then(r=>r.text())));
+const bin=atob(texts.join(''));const gz=new Uint8Array(bin.length);
+for(let i=0;i<bin.length;i++)gz[i]=bin.charCodeAt(i);
+const stream=new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'));
+return new Uint8Array(await new Response(stream).arrayBuffer());})();}
 return packPromise.then(bytes=>new Response(bytes,{status:200,headers:{'Content-Type':'application/octet-stream','Content-Length':String(bytes.length)}}));}
 return orig(input,init);};})();
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1995920,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5331432,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
