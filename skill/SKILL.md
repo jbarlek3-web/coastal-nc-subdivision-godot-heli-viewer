@@ -45,7 +45,11 @@ For North Carolina work, consult `~/workspace/reference/nc-resource-urls/nc-reso
    that precaches the engine wasm (~31 MB) + scene pck cache-first, so the
    flyover installs and flies offline after the first online load. State the
    storage size honestly (~35-45 MB). iOS installs via Share > Add to Home
-   Screen. Bump `VERSION` in `sw.js` to ship an update.
+   Screen. Cache is per parcel (`heli-pwa-<parcel-slug>-vN`, stamped by
+   `make_pwa.py --slug <parcel> --version N`; `export_web.sh` derives the
+   slug from the project path, `PARCEL_SLUG` overrides) so flyovers sharing
+   one origin keep separate offline caches and updates evict only their own
+   predecessor. Bump `--version` to ship an update.
 6. **Property PDF:** `python3 scripts/property_report.py --scene scene_out
    [--comps comps.json]` writes `property-report.pdf` beside the flyover:
    parcel summary, access/frontage flag, flood/wetlands, terrain, comp
